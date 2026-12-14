@@ -2414,7 +2414,7 @@ window.Quarto = {
 </div>
 </div>
 </div>
-<p>Since these lines are not at all parallel, we can confirm that there is an interaction between <code>route_type</code> and <code>has_veiws</code>. We now have all the nessisary information to move forward in examing our model.</p>
+<p>Since these lines are not at all parallel, we can confirm that there is a possible interaction between <code>route_type</code> and <code>has_veiws</code>. We now have all the nessisary information to move forward in examing our model.</p>
 </section>
 <section id="decoding-the-model" class="level2">
 <h2 class="anchored" data-anchor-id="decoding-the-model">Decoding the Model</h2>
@@ -2666,9 +2666,9 @@ Results are averaged over the levels of: park_name, difficulty_rating, has_water
 </div>
 </div>
 </div>
-<p>Since there is no nonlinear pattern present it is probably safe to say that our linear relationship assumtion is confirmed.</p>
-<p>We can also use our fitted residuals plot to examin the equal spread assumption. If this asumtion is true the data should show equal spread across the x-axis without signs of getting wider or narrower. While the diagonal pattern makes this a little tricky, we don’t see any signs of funneling or similar patterns so it is probably safe to say that the equal spread assumtion is confirmed.</p>
-<p>The independence assumption can not be confirmed with a chart but must be examined by understnding the data. Is there any reason to believe that one response would affect another, making our average_ratings other than independent. For the most part there do not appear to be any obvious confounding variables that affect the data, infact there are only two I can think of. First: if the weather is particlarly good of bad on any given day than that might affect trail ratings for that day. This affect would be minimized if ratings were equaly spread throughout the year, we could condider typical weather as part of that park’s “expirience.” However, hikers will likly come more durring paricular hollidays and time off work and school, meaning that a bit ou unusual weather could affect several ratings. Second: Hiking is not a univeral hobby and some enthusists will likly to be prone to visit and rate multiple trails in a park and multiple parks in a geographic area. The individual hikers criterea and expirience will then affect multpile adverage ratings in the same or similar ways. When working with real world data the possibility of some confunding can be unavoidable, especialy in an observational study. Despite this overal I think we can say in this study that (for the most part) one adverage rating will not affect another and that it is probably safe to say that the independence assumtion is confirmed.</p>
+<p>Since there is no nonlinear pattern present there is no strong evidence of a violation of our linear relationship assumtion.</p>
+<p>We can also use our fitted residuals plot to examin the equal spread assumption. If this asumtion is true the data should show equal spread across the x-axis without signs of getting wider or narrower. While the diagonal pattern makes this a little tricky, we don’t see any signs of funneling or similar patterns so there is no strong evidence of a violation of the equal spread assumtion.</p>
+<p>The independence assumption can not be confirmed with a chart but must be examined by understnding the data. Is there any reason to believe that one response would affect another, making our average_ratings other than independent. For the most part there do not appear to be any obvious confounding variables that affect the data, infact there are only two I can think of. First: if the weather is particlarly good of bad on any given day than that might affect trail ratings for that day. This affect would be minimized if ratings were equaly spread throughout the year, we could condider typical weather as part of that park’s “expirience.” However, hikers will likly come more durring paricular hollidays and time off work and school, meaning that a bit ou unusual weather could affect several ratings. Second: Hiking is not a univeral hobby and some enthusists will likly to be prone to visit and rate multiple trails in a park and multiple parks in a geographic area. The individual hikers criterea and expirience will then affect multpile adverage ratings in the same or similar ways. When working with real world data the possibility of some confunding can be unavoidable, especialy in an observational study. Despite this overal I think we can say in this study that (for the most part) one adverage rating will not affect another and that there is no strong evidence of a violation of the independence assumtion.</p>
 <p>Finally we will look at our normality assumtion. We can confirm this assumption by checking a residuals density plot and our residuals skew.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data=</span>model_diagnostic_info, <span class="fu">aes</span>(<span class="at">x=</span>.resid)) <span class="sc">+</span></span>
@@ -2699,7 +2699,7 @@ Results are averaged over the levels of: park_name, difficulty_rating, has_water
 <pre><code>[1] 3313</code></pre>
 </div>
 </div>
-<p>Our sample size of 3,313 observations is more than sufficient for the Central Limit Theorem to apply, so we can still rely on the robustness of our statistical inference (<span class="math inline">\(p\)</span>-values, confidence intervals, Tukey pairwise tests, ect.) despite the residual skewness.</p>
+<p>Our sample size of 3,313 observations is more than sufficient for the Central Limit Theorem to apply, so we can probably still rely on the robustness of our statistical inference (<span class="math inline">\(p\)</span>-values, confidence intervals, Tukey pairwise tests, ect.) despite the residual skewness.</p>
 </section>
 
 </main>
