@@ -2372,7 +2372,7 @@ window.Quarto = {
 <h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
 <p>Every year, millions of hikers lace up their boots and hit National Park trails, leaving behind a massive digital footprint of ratings, reviews, and trail logs. But what actually transforms a grueling trek into a 5-star outdoor experience? Is it the sheer dramatic payoff of a panoramic view, or do structural factors like route layout and physical pacing matter more than we think?</p>
 <p>As Data Analysts and outdoor enthusiasts, we will be diving into an extensive dataset of wilderness routes to decode the anatomy of a perfect hike. Using multiple linear regression (ANCOVA), we will look past simple raw averages to model how geographic features, terrain challenges, and park environments independently drive trail popularity (average_rating). By untangling complex variable interactions and engineering baseline-adjusted park comparisons, we will write a comprehensive data story that maps out what truly makes a National Park trail elite.</p>
-<p>Key findings from our analysis reveal that loop trails are more popular than out and back trails. We find that among views, waterfalls, and wildlife, that waterfalls are the most highly rated feature, but, on out and back trails specifically, great views can surpass even waterfalls’ importance to any trails rating. We identify which National Park contributes the most to its trails ratings. We estimate that Fort Pickens National Park provides the best experience overall, but the actual truth may be a bit more complicated.</p>
+<p>Key findings from our analysis reveal that loop trails are more popular than out and back trails. We find that among views, waterfalls, and wildlife, that waterfalls are the most highly rated feature, but, on out and back trails specifically, great views can surpass even waterfalls’ importance to any trail’s rating. We identify which National Park contributes the most to its trails’ ratings. We estimate that Fort Pickens National Park provides the best experience overall, but the actual truth may be a bit more complicated. It is important to note that because this is an observational study rather than a designed experiment, we cannot draw conclusions concerning causation; we can only identify associations between explanatory variables and trail ratings.</p>
 </section>
 <section id="model-specification-interaction-analysis" class="level2">
 <h2 class="anchored" data-anchor-id="model-specification-interaction-analysis">Model Specification &amp; Interaction Analysis</h2>
@@ -2390,18 +2390,18 @@ window.Quarto = {
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>model <span class="ot">&lt;-</span> <span class="fu">lm</span>(average_rating <span class="sc">~</span> park_name <span class="sc">+</span> length_mi <span class="sc">+</span> elevation_gain_ft <span class="sc">+</span> difficulty_rating <span class="sc">+</span> route_type <span class="sc">+</span> number_of_reviews <span class="sc">+</span> has_waterfall <span class="sc">+</span> has_wildlife <span class="sc">+</span> has_views <span class="sc">+</span> route_type<span class="sc">:</span>has_views, <span class="at">data=</span>trails)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>For our multiple linear regression (ANCOVA) model we will be examining the following variables:</p>
+<p>For our multiple linear regression (ANCOVA) model, we will be examining the following variables:</p>
 <ul>
 <li><code>average_rating</code>: The dependent quantitative response variable representing average user satisfaction and popularity index score, ranging from <code>1.0</code> to <code>5.0</code>.</li>
-<li><code>park_name</code>: The specific National Park where the trail is located. (this will allow us to check which parks are most poular and if some trails get reveiwed better based on what park they are in)</li>
-<li><code>length_mi</code>: The total physical distance of the trail measured in miles. (this along with the next two variables can indicate how different physical demands and time comitments can affect a trials popularity)</li>
-<li><code>elevation_gain_ft</code>: The total vertical climbing distance of the trail measured in feet</li>
+<li><code>park_name</code>: The specific National Park where the trail is located. (this will allow us to check which parks are most popular and if some trails get reviewed better based on what park they are in)</li>
+<li><code>length_mi</code>: The total physical distance of the trail measured in miles. (this along with the next two variables can indicate how different physical demands and time commitments can affect a trail’s popularity)</li>
+<li><code>elevation_gain_ft</code>: The total vertical climbing distance of the trail measured in feet.</li>
 <li><code>difficulty_rating</code>: A categorical ranking score representing the baseline trail layout difficulty (e.g., scale 1 to 5).</li>
-<li><code>route_type</code>: The structural trail framework layout (<code>out and back, loop, point to point</code>). (a trail’s tendancy to repeat it self and/or the convenience of returning where one starts may affect a trails popularity)</li>
-<li><code>number_of_reviews</code>: The number of logged visitor reviews contributing to the average score. (an indicator of how well traveled, frequenly used, and/or crowded which may affect ratings)</li>
-<li><code>has_waterfall, has_wildlife, has_views</code>: Boolean indicators (<code>true</code>/<code>false</code>) tracking key environmental highlights along the trail path. (the presence of intresting things to see on a trail will almost certainly affect ratings)</li>
+<li><code>route_type</code>: The structural trail framework layout (<code>out and back, loop, point to point</code>). (a trail’s tendency to repeat itself and/or the convenience of returning where one starts may affect a trail’s popularity)</li>
+<li><code>number_of_reviews</code>: The number of logged visitor reviews contributing to the average score. (an indicator of how well traveled, frequently used, and/or crowded which may affect ratings)</li>
+<li><code>has_waterfall, has_wildlife, has_views</code>: Boolean indicators (<code>true</code>/<code>false</code>) tracking key environmental highlights along the trail path. (the presence of interesting things to see on a trail will almost certainly affect ratings)</li>
 </ul>
-<p>In addition to these we will also consider the interaction between <code>route_type</code> and <code>has_veiws</code> since hiker satisfaction isn’t driven by isolated features. A repetitive route layout might be perfectly fine if there is an incredible payoff at the end, but disappointing without one. To confirm that there is an interaction we can examin their interaction plot.</p>
+<p>In addition to these, we will also consider the interaction between <code>route_type</code> and <code>has_views</code> since hiker satisfaction isn’t driven by isolated features. A repetitive route layout might be perfectly fine if there is an incredible payoff at the end, but disappointing without one. To confirm that there is an interaction we can examine their interaction plot.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(emmeans)</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -2414,11 +2414,11 @@ window.Quarto = {
 </div>
 </div>
 </div>
-<p>Since these lines are not at all parallel, we can confirm that there is a possible interaction between <code>route_type</code> and <code>has_veiws</code>. We now have all the nessisary information to move forward in examing our model.</p>
+<p>Since these lines are not at all parallel, we can confirm that there is a possible interaction between <code>route_type</code> and <code>has_views</code>. We now have all the necessary information to move forward in examining our model.</p>
 </section>
 <section id="decoding-the-model" class="level2">
 <h2 class="anchored" data-anchor-id="decoding-the-model">Decoding the Model</h2>
-<p>To determine the statisical significance of our <code>route_type has_views</code> interaction we will preform a Type II Sums of Squares Test.</p>
+<p>To determine the statistical significance of our <code>route_type has_views</code> interaction we will perform a Type II Sums of Squares Test.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>car<span class="sc">::</span><span class="fu">Anova</span>(model, <span class="at">type =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -2441,8 +2441,8 @@ Residuals            2711.20 3242
 Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&#39; 0.1 &#39; &#39; 1</code></pre>
 </div>
 </div>
-<p>Useing an <span class="math inline">\(\alpha\)</span> = 0.05, we can see that our <span class="math inline">\(p\)</span>-value of 0.0602 is greater than our <span class="math inline">\(\alpha\)</span>. This means that we must conclude that the interaction of <code>route_type</code> and <code>has_views</code> is not statisticaly significant.</p>
-<p>Next we will examin the effect of <code>route_type</code> on <code>average_rating</code> by calulating the estimated marginal means and a 95% confidence interval for each type of trail. We can then see if a loop layout maintain a structural advantage over an out and back route.</p>
+<p>Using an <span class="math inline">\(\alpha\)</span> = 0.05, we can see that our <span class="math inline">\(p\)</span>-value of 0.0602 is greater than our <span class="math inline">\(\alpha\)</span>. This means that we must conclude that the interaction of <code>route_type</code> and <code>has_views</code> is not statistically significant.</p>
+<p>Next, we will examine the effect of <code>route_type</code> on <code>average_rating</code> by calculating the estimated marginal means and a 95% confidence interval for each type of trail. We can then see if a loop layout maintain a structural advantage over an out and back route.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>route_means <span class="ot">&lt;-</span> <span class="fu">emmeans</span>(model, <span class="at">specs =</span> pairwise <span class="sc">~</span> route_type, <span class="at">adjust =</span> <span class="st">&quot;tukey&quot;</span>)</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -2457,8 +2457,8 @@ Results are averaged over the levels of: park_name, difficulty_rating, has_water
 Confidence level used: 0.95 </code></pre>
 </div>
 </div>
-<p>Upon reveiwing our data we find that while loop does have a higher estimated marginal mean than out and back (4.25 &gt; 4.11), there is some overlap between the 95% confidence intervals so we are not yet able to conlude that there is a diffrence between adverage review for these two trail types.</p>
-<p>To further investigate this we will use a pairwise comparison with a Tukey multiplicity adjustment to determine if these layouts are statistically differentiated from one another.</p>
+<p>Upon reviewing our data we find that while loop does have a higher estimated marginal mean than out and back (4.25 &gt; 4.11), there is some overlap between the 95% confidence intervals so we are not yet able to conclude that there is a difference between average review for these two trail types.</p>
+<p>To further investigate this, we will use a pairwise comparison with a Tukey multiplicity adjustment to determine if these layouts are statistically differentiated from one another.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>route_means<span class="sc">$</span>contrasts</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -2471,8 +2471,8 @@ Results are averaged over the levels of: park_name, difficulty_rating, has_water
 P value adjustment: tukey method for comparing a family of 3 estimates </code></pre>
 </div>
 </div>
-<p>We can see here that our <span class="math inline">\(p\)</span>-value for the diffrence between loop and out and back (0.0302) is smaller than <span class="math inline">\(\alpha\)</span> = 0.05. We can conlude that there is a statisticaly significant preference for loop trails over out and back trails.</p>
-<p>Now that we have examined <code>route_type</code> let us see which landmark (waterfalls, wildlife, or views) yields the highest reward (reflected in trail ratings) in the eyes of hikers.</p>
+<p>We can see here that our <span class="math inline">\(p\)</span>-value for the difference between loop and out and back (0.0302) is smaller than <span class="math inline">\(\alpha\)</span> = 0.05. We can conclude that there is a statistically significant preference for loop trails over out and back trails.</p>
+<p>Now that we have examined <code>route_type</code>, let us see which landmark (waterfalls, wildlife, or views) yields the highest reward (reflected in trail ratings) in the eyes of hikers.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>waterfall_diff <span class="ot">&lt;-</span> <span class="fu">emmeans</span>(model, pairwise <span class="sc">~</span> has_waterfall)</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>wildlife_diff <span class="ot">&lt;-</span> <span class="fu">emmeans</span>(model, pairwise <span class="sc">~</span> has_wildlife)</span>
@@ -2500,7 +2500,7 @@ Results are averaged over the levels of: park_name, difficulty_rating, route_typ
 Results are averaged over the levels of: park_name, difficulty_rating, route_type, has_waterfall, has_wildlife </code></pre>
 </div>
 </div>
-<p>Of the 3, when holding all other variabels constant, waterfalls seem to boost ratings tha most with a 0.166 increase in adverage rating followed by wildlife with a 0.093 point increase, followed by views which are not only actualy estimated to decrease the value by a small amount (-0.006), but has a <span class="math inline">\(p\)</span>-value = 0.945 much too large consider veiws to be statisticly significant. However, there may be greater effect if we consider the context of route.</p>
+<p>Of the 3, when holding all other variables constant, waterfalls seem to boost ratings the most with a 0.166 increase in average rating followed by wildlife with a 0.093 point increase, followed by views which are not only actually estimated to decrease the value by a small amount (-0.006), but has a <span class="math inline">\(p\)</span>-value = 0.945 much too large consider views to be statistically significant. However, there may be greater effect if we consider the context of route.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>views_by_route <span class="ot">&lt;-</span> <span class="fu">emmeans</span>(model, pairwise <span class="sc">~</span> has_views <span class="sc">|</span> route_type)</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -2521,11 +2521,11 @@ route_type = point to point:
 Results are averaged over the levels of: park_name, difficulty_rating, has_waterfall, has_wildlife </code></pre>
 </div>
 </div>
-<p>After examining the interaction between <code>has_views</code> and <code>route_type</code> it is evident that while views do not have a statisticaly significant affect on adverage ratings for loop trails and point to point trails they do have a significant impact on out and back trails. In fact with an estimated increase of 0.205, they surpass waterfall’s impact on adverage rateing (0.166) when holding trail types’ impact constant.</p>
+<p>After examining the interaction between <code>has_views</code> and <code>route_type</code>, it is evident that while views do not have a statistically significant effect on average ratings for loop trails and point to point trails they do have a significant impact on out and back trails. In fact, with an estimated increase of 0.205, they surpass waterfall’s impact on average rating (0.166) when holding trail types’ impact constant.</p>
 </section>
 <section id="leveling-the-playing-field-adjusted-park-leaderboards" class="level2">
 <h2 class="anchored" data-anchor-id="leveling-the-playing-field-adjusted-park-leaderboards">Leveling the Playing Field: Adjusted Park Leaderboards</h2>
-<p>Simply ranking parks by their raw average review scores is highly misleading. A park characterized by flat, easy walkovers might look artificially inflated compared to a rugged park dominated by exhausting high-altitude challenges. To truly see which park is prefered will calculate the estimated marginal means for each park. This mathematically holds all our other variables that might affect individual trail difficulty (<code>length_mi</code>, <code>elevation_gain_ft</code>, etc.) and other ouside factors completely constant so that we can focus only on how a park affects <code>average_rating</code>.</p>
+<p>Simply ranking parks by their raw average review scores is highly misleading. A park characterized by flat, easy walkovers might look artificially inflated compared to a rugged park dominated by exhausting high-altitude challenges. To truly see which park is preferred will calculate the estimated marginal means for each park. This mathematically holds all our other variables that might affect individual trail difficulty (<code>length_mi</code>, <code>elevation_gain_ft</code>, etc.) and other outside factors completely constant so that we can focus only on how a park affects <code>average_rating</code>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>park_ranked_df <span class="ot">&lt;-</span> <span class="fu">emmeans</span>(model, <span class="sc">~</span> park_name) <span class="sc">%&gt;%</span></span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.data.frame</span>() <span class="sc">%&gt;%</span></span>
@@ -2617,18 +2617,18 @@ Results are averaged over the levels of: park_name, difficulty_rating, has_water
 </table>
 </div>
 </div>
-<p>According to our data when controlling all our other variables, the park with best estimated average trail rating is Fort Pickens National Park with an estimated marginal mean trail rating of 4.852. That would suggest that Fort Pickens is the National Park that hikers tend to have the best experience at, after controlling for other trail factors. It is worth noting that this number is an estimate, our best guess and for any given park we can only say that we are 95% confident that the true E.E.Mean lies some where inside our confidence interval. This is of note because some parks have potential to have their ranking changed dramatically well within the range of their intervals (especialy when taken to the extreme ends). In fact all of the top 4 parks have well above adverage confidence interval ranges, with Capitol Reef National Park (fifth place) having a much more typical, but not negligible, range of 4.347 to 4.936 (still enough to drop it several places or put it in first place).</p>
+<p>According to our data when controlling all our other variables, the park with best estimated average trail rating is Fort Pickens National Park with an estimated marginal mean trail rating of 4.852. That would suggest that Fort Pickens is the National Park that hikers tend to have the best experience at, after controlling for other trail factors. It is worth noting that this number is an estimate, our best guess, and for any given park we can only say that we are 95% confident that the true E.M.Mean lies somewhere inside our confidence interval. This is of note because some parks have potential to have their ranking changed dramatically well within the range of their intervals (especially when taken to the extreme ends). In fact, all of the top 4 parks have well above average confidence interval ranges, with Capitol Reef National Park (fifth place) having a much more typical, but not negligible, range of 4.347 to 4.936 (still enough to drop it several places or put it in first place).</p>
 </section>
 <section id="auditing-the-machinery-assumption-testing" class="level2">
 <h2 class="anchored" data-anchor-id="auditing-the-machinery-assumption-testing">Auditing the Machinery (Assumption Testing)</h2>
-<p>When Useing an ANCOVA modle to analize data we do so with the following (<strong>LINE</strong>) assumptions. In order to trust our results we must confirm:</p>
+<p>When Using an ANCOVA model to analyze data we do so with the following (<strong>LINE</strong>) assumptions. In order to trust our results we must confirm:</p>
 <ul>
-<li><strong>Linear relationship</strong>:The collective relationship between all of the predictor variables simultaneously and the response variable is linear.</li>
+<li><strong>Linear relationship</strong>: The collective relationship between all of the predictor variables simultaneously and the response variable is linear.</li>
 <li><strong>Independent</strong>: Residuals are independent (one response doesn’t affect another)</li>
 <li><strong>Normal</strong>: Residuals are approximately normally distributed</li>
 <li><strong>Equal Spread</strong>: Residuals have constant variance no matter the value of any predictor.</li>
 </ul>
-<p>To confirm linear relationship there are two things we must check. The first is the added-variable plots for all our numerical variables. If they appear to be linear then the first part of this assumtion is confirmed.</p>
+<p>To confirm linear relationship there are two things we must check. The first is the added-variable plots for all our numerical variables. If they appear to be linear, then the first part of this assumption is confirmed.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(car)</span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -2645,8 +2645,8 @@ Results are averaged over the levels of: park_name, difficulty_rating, has_water
 </div>
 </div>
 </div>
-<p>These plots are a bit tricky and unfortuantly in the real world data dosen’t always appear ideal. However since we do not see any nonlinear patters (notible curves, U shapes, etc.) we will assume these are linear for now.</p>
-<p>The for the second part of checking for a linear relationship we will examin a fitted residuals plot. Once again we will be cheking to se if any nonlinear relationships are present.</p>
+<p>These plots are a bit tricky and unfortunately in the real-world data doesn’t always appear ideal. However, since we do not see any nonlinear patterns (noticeable curves, U shapes, etc.) we will assume these are linear for now.</p>
+<p>The for the second part of checking for a linear relationship we will examine a fitted residuals plot. Once again we will be checking to see if any nonlinear relationships are present.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>model_diagnostic_info <span class="ot">&lt;-</span> broom<span class="sc">::</span><span class="fu">augment</span>(model)</span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -2666,10 +2666,10 @@ Results are averaged over the levels of: park_name, difficulty_rating, has_water
 </div>
 </div>
 </div>
-<p>Since there is no nonlinear pattern present there is no strong evidence of a violation of our linear relationship assumtion.</p>
-<p>We can also use our fitted residuals plot to examin the equal spread assumption. If this asumtion is true the data should show equal spread across the x-axis without signs of getting wider or narrower. While the diagonal pattern makes this a little tricky, we don’t see any signs of funneling or similar patterns so there is no strong evidence of a violation of the equal spread assumtion.</p>
-<p>The independence assumption can not be confirmed with a chart but must be examined by understnding the data. Is there any reason to believe that one response would affect another, making our average_ratings other than independent. For the most part there do not appear to be any obvious confounding variables that affect the data, infact there are only two I can think of. First: if the weather is particlarly good of bad on any given day than that might affect trail ratings for that day. This affect would be minimized if ratings were equaly spread throughout the year, we could condider typical weather as part of that park’s “expirience.” However, hikers will likly come more durring paricular hollidays and time off work and school, meaning that a bit ou unusual weather could affect several ratings. Second: Hiking is not a univeral hobby and some enthusists will likly to be prone to visit and rate multiple trails in a park and multiple parks in a geographic area. The individual hikers criterea and expirience will then affect multpile adverage ratings in the same or similar ways. When working with real world data the possibility of some confunding can be unavoidable, especialy in an observational study. Despite this overal I think we can say in this study that (for the most part) one adverage rating will not affect another and that there is no strong evidence of a violation of the independence assumtion.</p>
-<p>Finally we will look at our normality assumtion. We can confirm this assumption by checking a residuals density plot and our residuals skew.</p>
+<p>Since there is no nonlinear pattern present there is no strong evidence of a violation of our linear relationship assumption.</p>
+<p>We can also use our fitted residuals plot to examine the equal spread assumption. If this assumption is true, the data should show equal spread across the x-axis without signs of getting wider or narrower. While the diagonal pattern makes this a little tricky, we don’t see any signs of funneling or similar patterns, so there is no strong evidence of a violation of the equal spread assumption.</p>
+<p>The independence assumption can not be confirmed with a chart but must be examined by understanding the data. Is there any reason to believe that one response would affect another, making our average_ratings other than independent? For the most part there do not appear to be any obvious confounding variables that affect the data; in fact there are only two I can think of. First: if the weather is particularly good or bad on any given day then that might affect trail ratings for that day. This effect would be minimized if ratings were equally spread throughout the year; we could consider typical weather as part of that park’s “experience.” However, hikers will likely come more during particular holidays and time off work and school, meaning that a bit of unusual weather could affect several ratings. Second: Hiking is not a universal hobby and some enthusiasts will likely to be prone to visit and rate multiple trails in a park and multiple parks in a geographic area. The individual hikers’ criteria and experience will then affect multiple average ratings in the same or similar ways. When working with real-world data the possibility of some confounding can be unavoidable, especially in an observational study. Despite this, overall, I think we can say in this study that (for the most part) one average rating will not affect another and that there is no strong evidence of a violation of the independence assumption.</p>
+<p>Finally, we will look at our normality assumption. We can confirm this assumption by checking a residuals density plot and our residuals skew.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data=</span>model_diagnostic_info, <span class="fu">aes</span>(<span class="at">x=</span>.resid)) <span class="sc">+</span></span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">y=</span><span class="st">&quot;Density&quot;</span>, <span class="at">x=</span><span class="st">&quot;Residuals&quot;</span>, <span class="at">title =</span> <span class="st">&quot;Model Residuals Density Plot&quot;</span>)<span class="sc">+</span></span>
@@ -2690,7 +2690,7 @@ Results are averaged over the levels of: park_name, difficulty_rating, has_water
 1 -2.95</code></pre>
 </div>
 </div>
-<p>Unfortunately in this instance there is notible left skew meaning that our normality assumption is probably violated. However, we can still consider the Central Limit Theorem which states that as sample size grows, the sampling distribution of sample estimates converges toward a Normal distribution, even when population errors are skewed.</p>
+<p>Unfortunately, in this instance there is noticeable left skew, meaning that our normality assumption is probably violated. However, we can still consider the Central Limit Theorem which states that as sample size grows, the sampling distribution of sample estimates converges toward a Normal distribution, even when population errors are skewed.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>sample_size <span class="ot">&lt;-</span> <span class="fu">nrow</span>(trails)</span>
 <span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -2699,7 +2699,7 @@ Results are averaged over the levels of: park_name, difficulty_rating, has_water
 <pre><code>[1] 3313</code></pre>
 </div>
 </div>
-<p>Our sample size of 3,313 observations is more than sufficient for the Central Limit Theorem to apply, so we can probably still rely on the robustness of our statistical inference (<span class="math inline">\(p\)</span>-values, confidence intervals, Tukey pairwise tests, ect.) despite the residual skewness.</p>
+<p>Our sample size of 3,313 observations is more than sufficient for the Central Limit Theorem to apply, so we can probably still rely on the robustness of our statistical inference (<span class="math inline">\(p\)</span>-values, confidence intervals, Tukey pairwise tests, etc.) despite the residual skewness.</p>
 </section>
 
 </main>
